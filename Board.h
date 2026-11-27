@@ -3,14 +3,17 @@
 
 class Board {
 private:
-    static const int SIZE = 10; // Размер поля 10x10
-    char hiddenMap[SIZE][SIZE]; // Скрытая карта (где лежат мины '*')
-    char visibleMap[SIZE][SIZE]; // Видимая игроку карта (пока все закрыто '#')
+    static const int SIZE = 10;
+    char hiddenMap[SIZE][SIZE];  // Скрытая карта (мины '*' и цифры '0'-'8')
+    char visibleMap[SIZE][SIZE]; // Видимая карта ('#' - закрыто, остальное - открыто)
 
 public:
-    Board(); // Конструктор
-    void placeMines(int count); // Расстановка мин
-    char getVisibleCell(int x, int y) const; // Узнать символ клетки для отрисовки
+    Board();
+    void placeMines(int count);
+    void calculateNumbers();      // Подсчет мин вокруг каждой клетки
+    bool openCell(int x, int y);  // Открыть клетку (вернет false, если наступили на мину)
+
+    char getVisibleCell(int x, int y) const;
     int getSize() const { return SIZE; }
 };
 

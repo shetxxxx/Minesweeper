@@ -11,47 +11,51 @@ void setCursorPosition(int x, int y) {
 
 int main() {
     srand(time(0));
-    Board board; // Создаем игровое поле
+    Board board;
 
-    int cursorX = 0, cursorY = 0; // Координаты прицела игрока
+    int cursorX = 0, cursorY = 0;
     bool running = true;
 
-    // Скрываем стандартный мигающий курсор консоли
     HANDLE consoleHandle = GetStdHandle(STD_OUTPUT_HANDLE);
     CONSOLE_CURSOR_INFO info = { 100, FALSE };
     SetConsoleCursorInfo(consoleHandle, &info);
 
     while (running) {
         setCursorPosition(0, 0);
-        std::cout << "=== SAPER (Step 1: Board & Cursor) ===\n\n";
+        std::cout << "=== SAPER (Step 2: Numbers & Open) ===\n\n";
 
-        // Отрисовка сетки 10x10 с курсором [ ]
         for (int y = 0; y < board.getSize(); y++) {
             for (int x = 0; x < board.getSize(); x++) {
                 if (x == cursorX && y == cursorY) {
                     std::cout << "[" << board.getVisibleCell(x, y) << "]";
-                } else {
+                }
+                else {
                     std::cout << " " << board.getVisibleCell(x, y) << " ";
                 }
             }
             std::cout << "\n";
         }
-        std::cout << "\nControls: Arrows / WASD | ESC to exit\n";
+        std::cout << "\nControls: Arrows / WASD | Space/Enter to open | ESC to exit\n";
 
-        // Ждем нажатия клавиши (в Сапёре экран обновляется только после хода)
         int key = _getch();
-        if (key == 224 || key == 0) { // Стрелочки
+        if (key == 224 || key == 0) {
             key = _getch();
             if (key == 72 && cursorY > 0) cursorY--;
             if (key == 80 && cursorY < board.getSize() - 1) cursorY++;
             if (key == 75 && cursorX > 0) cursorX--;
             if (key == 77 && cursorX < board.getSize() - 1) cursorX++;
-        } else {
+        }
+        else {
             if ((key == 'w' || key == 'W') && cursorY > 0) cursorY--;
             if ((key == 's' || key == 'S') && cursorY < board.getSize() - 1) cursorY++;
             if ((key == 'a' || key == 'A') && cursorX > 0) cursorX--;
             if ((key == 'd' || key == 'D') && cursorX < board.getSize() - 1) cursorX++;
-            if (key == 27) running = false; // ESC
+
+            if (key == 32 || key == 13) {
+                board.openCell(cursorX, cursorY);
+            }
+
+            if (key == 27) running = false;
         }
     }
 
