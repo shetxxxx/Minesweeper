@@ -2,3 +2,5 @@
 cmake-build-debug/
 cmake-build-release/
 *.exe
+/.vs
+/out/build/x64-Debug
