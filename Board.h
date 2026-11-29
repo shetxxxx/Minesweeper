@@ -4,14 +4,17 @@
 class Board {
 private:
     static const int SIZE = 10;
-    char hiddenMap[SIZE][SIZE];  // Скрытая карта (мины '*' и цифры '0'-'8')
-    char visibleMap[SIZE][SIZE]; // Видимая карта ('#' - закрыто, остальное - открыто)
+    static const int MINES_COUNT = 12;
+    char hiddenMap[SIZE][SIZE];
+    char visibleMap[SIZE][SIZE];
 
 public:
     Board();
     void placeMines(int count);
-    void calculateNumbers();      // Подсчет мин вокруг каждой клетки
-    bool openCell(int x, int y);  // Открыть клетку (вернет false, если наступили на мину)
+    void calculateNumbers();
+    bool openCell(int x, int y);
+    void toggleFlag(int x, int y);  // НОВОЕ: поставить/убрать флажок 'F'
+    bool isWin() const;             // НОВОЕ: проверка на победу
 
     char getVisibleCell(int x, int y) const;
     int getSize() const { return SIZE; }

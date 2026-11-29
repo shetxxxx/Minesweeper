@@ -8,8 +8,8 @@ Board::Board() {
             visibleMap[i][j] = '#';
         }
     }
-    placeMines(12);
-    calculateNumbers(); // Считаем цифры сразу после расстановки мин
+    placeMines(MINES_COUNT);
+    calculateNumbers();
 }
 
 void Board::placeMines(int count) {
@@ -30,7 +30,6 @@ void Board::calculateNumbers() {
             if (hiddenMap[y][x] == '*') continue;
 
             int minesCount = 0;
-            // Проверяем всех 8 соседей вокруг клетки
             for (int dy = -1; dy <= 1; dy++) {
                 for (int dx = -1; dx <= 1; dx++) {
                     int nx = x + dx;
@@ -48,17 +47,19 @@ void Board::calculateNumbers() {
 }
 
 bool Board::openCell(int x, int y) {
+    // Не открываем, если вышли за край, клетка уже открыта или на ней стоит флаг 'F'
     if (x < 0 || x >= SIZE || y < 0 || y >= SIZE || visibleMap[y][x] != '#') {
         return true;
     }
 
-    visibleMap[y][x] = hiddenMap[y][x];
-
+    // Если попали на мину — помечаем её как взорванную 'X' и сообщаем об уроне
     if (hiddenMap[y][x] == '*') {
-        return false; // Попали на мину!
+        visibleMap[y][x] = 'X';
+        return false;
     }
 
-    // Если клетка пустая ('0') — рекурсивно открываем соседей вокруг
+    visibleMap[y][x] = hiddenMap[y][x];
+
     if (hiddenMap[y][x] == '0') {
         visibleMap[y][x] = '.';
         for (int dy = -1; dy <= 1; dy++) {
@@ -71,6 +72,28 @@ bool Board::openCell(int x, int y) {
     }
 
     return true;
+}
+
+// НОВОЕ: Установка и снятие флажка
+void Board::toggleFlag(int x, int y) {
+    if (visibleMap[y][x] == '#') {
+        visibleMap[y][x] = 'F';
+    } else if (visibleMap[y][x] == 'F') {
+        visibleMap[y][x] = '#';
+    }
+}
+
+// НОВОЕ: Проверка, остались ли на поле неоткрытые безопасные клетки
+bool Board::isWin() const {
+    int safeClosedCells = 0;
+    for (int y = 0; y < SIZE; y++) {
+        for (int x = 0; x < SIZE; x++) {
+            if (hiddenMap[y][x] != '*' && (visibleMap[y][x] == '#' || visibleMap[y][x] == 'F')) {
+                safeClosedCells++;
+            }
+        }
+    }
+    return safeClosedCells == 0;
 }
 
 char Board::getVisibleCell(int x, int y) const {
