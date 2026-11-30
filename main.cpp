@@ -23,6 +23,7 @@ int main() {
     CONSOLE_CURSOR_INFO info = { 100, FALSE };
     SetConsoleCursorInfo(consoleHandle, &info);
 
+    long long t1 = time(0);
     while (running) {
         setCursorPosition(0, 0);
         std::cout << "=== SAPER: SPECNAZ EDITION ===\n";
@@ -84,7 +85,8 @@ int main() {
             if (key == 27) running = false;
         }
     }
-
+    long long t2 = time(0);
+    std::cout << "Time: " << t2 - t1 << " sec\n";
     setCursorPosition(0, 16);
     if (victory) {
         std::cout << ">>> CONGRATULATIONS! YOU CLEARED THE MINEFIELD! <<<\n";
